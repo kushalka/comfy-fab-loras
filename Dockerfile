@@ -10,7 +10,7 @@ RUN --mount=type=secret,id=civitai_token \
       -o /opt/ComfyUI/models/checkpoints/fabricatedXL_v70.safetensors \
       "https://civitai.com/api/download/models/2565333" && \
     for spec in \
-      "mimi_typh.safetensors 1901502" \
+      "fumo-il.safetensors 45856" \
       "illustriousxl_senzawa_vtuber.safetensors 1671651" \
       "everlasting_summer_alice_lora_ixl.safetensors 2360071" \
       "everlasting_summer_jenya_lora.safetensors 259945" \
