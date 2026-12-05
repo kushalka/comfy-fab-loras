@@ -1,0 +1,17 @@
+name: promote
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: read
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: imjasonh/setup-crane@v0.4
+      - name: Login GHCR
+        run: crane auth login ghcr.io -u "${{ github.actor }}" -p "${{ secrets.GITHUB_TOKEN }}"
+      - name: Login Docker Hub
+        run: crane auth login docker.io -u "${{ secrets.DOCKERHUB_USERNAME }}" -p "${{ secrets.DOCKERHUB_TOKEN }}"
+      - name: Copy image
+        run: crane copy ghcr.io/kushalka/comfy-fab-loras:latest docker.io/kushalka346/comfy-fab-loras:latest
